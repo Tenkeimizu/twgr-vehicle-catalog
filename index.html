@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twilight City RP — 車両カタログ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-base:#0B0E14;
+    --bg-panel:#12151F;
+    --bg-panel-hover:#171B28;
+    --line:#232838;
+    --text:#EDEFF4;
+    --text-muted:#8891A6;
+    --text-faint:#5A6478;
+    --twilight-violet:#7C6FF0;
+    --twilight-amber:#F0A857;
+    --twilight-gradient: linear-gradient(90deg, var(--twilight-violet), var(--twilight-amber));
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 1200px 600px at 15% -10%, rgba(124,111,240,0.14), transparent 60%),
+      radial-gradient(ellipse 1000px 500px at 90% 0%, rgba(240,168,87,0.10), transparent 55%),
+      var(--bg-base);
+    color:var(--text);
+    font-family:'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--twilight-violet); color:#fff; }
+
+  a{ color:inherit; }
+
+  /* ---------- Header / hero ---------- */
+
+  header.hero{
+    padding:64px 24px 40px;
+    max-width:1180px;
+    margin:0 auto;
+    border-bottom:1px solid var(--line);
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+
+  .eyebrow .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--twilight-gradient);
+    flex:none;
+  }
+
+  h1{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:clamp(34px, 6vw, 58px);
+    letter-spacing:-0.01em;
+    line-height:1.02;
+    margin:0 0 14px;
+  }
+
+  h1 .accent{
+    background:var(--twilight-gradient);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .hero-sub{
+    color:var(--text-muted);
+    font-size:16px;
+    line-height:1.6;
+    max-width:640px;
+    margin:0 0 32px;
+  }
+
+  .hero-stats{
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+    margin-bottom:36px;
+  }
+
+  .stat .num{
+    font-family:'Oswald', sans-serif;
+    font-size:30px;
+    font-weight:600;
+    line-height:1;
+  }
+
+  .stat .label{
+    font-size:12px;
+    color:var(--text-faint);
+    margin-top:6px;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- Search ---------- */
+
+  .search-wrap{
+    position:relative;
+    max-width:560px;
+  }
+
+  .search-wrap svg{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    width:18px;
+    height:18px;
+    stroke:var(--text-faint);
+    pointer-events:none;
+  }
+
+  #search{
+    width:100%;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px 14px 46px;
+    font-size:15px;
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+
+  #search::placeholder{ color:var(--text-faint); }
+
+  #search:focus{
+    border-color:var(--twilight-violet);
+    box-shadow:0 0 0 3px rgba(124,111,240,0.18);
+  }
+
+  #resultCount{
+    margin-top:10px;
+    font-size:13px;
+    color:var(--text-faint);
+    font-family:'JetBrains Mono', monospace;
+    min-height:18px;
+  }
+
+  /* ---------- Category nav ---------- */
+
+  nav.catnav{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(11,14,20,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+
+  nav.catnav .inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:14px 24px;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+
+  nav.catnav .inner::-webkit-scrollbar{ display:none; }
+
+  nav.catnav a{
+    flex:none;
+    text-decoration:none;
+    font-size:13px;
+    color:var(--text-muted);
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:999px;
+    white-space:nowrap;
+    transition:color .15s ease, border-color .15s ease, background .15s ease;
+  }
+
+  nav.catnav a:hover{
+    color:var(--text);
+    border-color:var(--twilight-violet);
+  }
+
+  nav.catnav a .count{
+    color:var(--text-faint);
+    margin-left:6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+  }
+
+  /* ---------- Sections ---------- */
+
+  main{
+    max-width:1180px;
+    margin:0 auto;
+    padding:8px 24px 100px;
+  }
+
+  section.category{
+    padding-top:52px;
+    scroll-margin-top:70px;
+  }
+
+  .category-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:22px;
+  }
+
+  .category-head h2{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:24px;
+    margin:0;
+    letter-spacing:0.01em;
+  }
+
+  .category-head .line{
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, var(--line), transparent);
+  }
+
+  .category-head .ccount{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--text-faint);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:16px;
+  }
+
+  /* ---------- Card ---------- */
+
+  .card{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    transition:transform .18s ease, border-color .18s ease, background .18s ease;
+  }
+
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:var(--twilight-violet);
+    background:var(--bg-panel-hover);
+  }
+
+  .card .thumb{
+    aspect-ratio:16/10;
+    background:
+      linear-gradient(180deg, rgba(124,111,240,0.06), rgba(240,168,87,0.04)),
+      #0D1018;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .card .thumb img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .card .thumb .noimg{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--text-faint);
+    text-align:center;
+    padding:0 12px;
+  }
+
+  .card .body{
+    padding:14px 16px 16px;
+  }
+
+  .card .brand{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--twilight-amber);
+    margin-bottom:4px;
+  }
+
+  .card .name{
+    font-family:'Oswald', sans-serif;
+    font-weight:500;
+    font-size:17px;
+    letter-spacing:0.005em;
+    line-height:1.25;
+  }
+
+  .empty-state{
+    text-align:center;
+    padding:100px 20px;
+    color:var(--text-faint);
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px;
+    display:none;
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer{
+    max-width:1180px;
+    margin:0 auto;
+    padding:40px 24px 60px;
+    border-top:1px solid var(--line);
+    color:var(--text-faint);
+    font-size:13px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  footer .mark{
+    font-family:'Oswald', sans-serif;
+    color:var(--text-muted);
+    letter-spacing:0.02em;
+  }
+
+  @media (max-width:640px){
+    header.hero{ padding:44px 18px 28px; }
+    main{ padding:8px 18px 80px; }
+    nav.catnav .inner{ padding:12px 18px; }
+    .hero-stats{ gap:24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow"><span class="dot"></span>TWGR PREMIUM DELUXE MOTORSPORT — SUPPORTER CATALOG</div>
+  <h1>Twilight City RP<br><span class="accent">車両カタログ</span></h1>
+  <p class="hero-sub">
+    サポータープランで選べる全車種の一覧です。車名で検索するか、下のカテゴリから絞り込んでください。
+  </p>
+  <div class="hero-stats">
+    <div class="stat"><div class="num" id="statTotal">0</div><div class="label">総車両数</div></div>
+    <div class="stat"><div class="num" id="statCats">0</div><div class="label">カテゴリ数</div></div>
+    <div class="stat"><div class="num" id="statBrands">0</div><div class="label">ブランド数</div></div>
+  </div>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <input id="search" type="text" placeholder="車名・ブランドで検索(例: Tezeract, Pegassi)" autocomplete="off">
+  </div>
+  <div id="resultCount"></div>
+</header>
+
+<nav class="catnav">
+  <div class="inner" id="catNav"></div>
+</nav>
+
+<main>
+  <div id="sections"></div>
+  <div class="empty-state" id="emptyState">一致する車両が見つかりませんでした。</div>
+</main>
+
+<footer>
+  <div class="mark">TWILIGHT CITY RP</div>
+  <div>Vehicle data generated from server configuration — images captured in-game</div>
+</footer>
+
+<script>
+const VEHICLES = [{"model":"asbo","name":"Asbo","brand":"Maxwell","category":"compacts"},{"model":"blista","name":"Blista","brand":"Dinka","category":"compacts"},{"model":"brioso","name":"Brioso R/A","brand":"Grotti","category":"compacts"},{"model":"club","name":"Club","brand":"BF","category":"compacts"},{"model":"dilettante","name":"Dilettante","brand":"Karin","category":"compacts"},{"model":"dilettante2","name":"Dilettante Patrol","brand":"Karin","category":"compacts"},{"model":"kanjo","name":"Blista Kanjo","brand":"Dinka","category":"compacts"},{"model":"issi2","name":"Issi","brand":"Weeny","category":"compacts"},{"model":"issi3","name":"Issi Classic","brand":"Weeny","category":"compacts"},{"model":"issi4","name":"Issi Arena","brand":"Weeny","category":"compacts"},{"model":"issi5","name":"Issi Future Shock","brand":"Weeny","category":"compacts"},{"model":"issi6","name":"Issi Nightmare","brand":"Weeny","category":"compacts"},{"model":"panto","name":"Panto","brand":"Benefactor","category":"compacts"},{"model":"prairie","name":"Prairie","brand":"Bollokan","category":"compacts"},{"model":"rhapsody","name":"Rhapsody","brand":"Declasse","category":"compacts"},{"model":"brioso2","name":"Brioso 300","brand":"Grotti","category":"compacts"},{"model":"weevil","name":"Weevil","brand":"BF","category":"compacts"},{"model":"issi7","name":"Issi Sport","brand":"Weeny","category":"compacts"},{"model":"blista2","name":"Blista Compact","brand":"Dinka","category":"compacts"},{"model":"blista3","name":"Blista Go Go Monkey","brand":"Dinka","category":"compacts"},{"model":"brioso3","name":"Brioso 300 Widebody","brand":"Grotti","category":"compacts"},{"model":"boor","name":"Boor","brand":"Karin","category":"compacts"},{"model":"asea","name":"Asea","brand":"Declasse","category":"sedans"},{"model":"asterope","name":"Asterope","brand":"Karin","category":"sedans"},{"model":"cog55","name":"Cognoscenti 55","brand":"Enus","category":"sedans"},{"model":"cognoscenti","name":"Cognoscenti","brand":"Enus","category":"sedans"},{"model":"emperor","name":"Emperor","brand":"Albany","category":"sedans"},{"model":"fugitive","name":"Fugitive","brand":"Cheval","category":"sedans"},{"model":"glendale","name":"Glendale","brand":"Benefactor","category":"sedans"},{"model":"glendale2","name":"Glendale Custom","brand":"Benefactor","category":"sedans"},{"model":"ingot","name":"Ingot","brand":"Vulcar","category":"sedans"},{"model":"intruder","name":"Intruder","brand":"Karin","category":"sedans"},{"model":"premier","name":"Premier","brand":"Declasse","category":"sedans"},{"model":"primo","name":"Primo","brand":"Albany","category":"sedans"},{"model":"primo2","name":"Primo Custom","brand":"Albany","category":"sedans"},{"model":"regina","name":"Regina","brand":"Dundreary","category":"sedans"},{"model":"stafford","name":"Stafford","brand":"Enus","category":"sedans"},{"model":"stanier","name":"Stanier","brand":"Vapid","category":"sedans"},{"model":"stratum","name":"Stratum","brand":"Zirconium","category":"sedans"},{"model":"stretch","name":"Stretch","brand":"Dundreary","category":"sedans"},{"model":"superd","name":"Super Diamond","brand":"Enus","category":"sedans"},{"model":"surge","name":"Surge","brand":"Cheval","category":"sedans"},{"model":"tailgater","name":"Tailgater","brand":"Obey","category":"sedans"},{"model":"warrener","name":"Warrener","brand":"Vulcar","category":"sedans"},{"model":"washington","name":"Washington","brand":"Albany","category":"sedans"},{"model":"tailgater2","name":"Tailgater S","brand":"Obey","category":"sedans"},{"model":"cinquemila","name":"Lampadati","brand":"Cinquemila","category":"sedans"},{"model":"iwagen","name":"Obey","brand":"I-Wagen","category":"sedans"},{"model":"astron","name":"Astron","brand":"Pfister","category":"sedans"},{"model":"baller7","name":"Baller ST","brand":"Gallivanter","category":"sedans"},{"model":"comet7","name":"Comet","brand":"S2 Cabrio","category":"sedans"},{"model":"deity","name":"Deity","brand":"Enus","category":"sedans"},{"model":"oracle","name":"Oracle","brand":"Übermacht","category":"sedans"},{"model":"schafter2","name":"Schafter","brand":"Benefactor","category":"sedans"},{"model":"warrener2","name":"Warrener HKR","brand":"Vulcar","category":"sedans"},{"model":"rhinehart","name":"Rhinehart","brand":"Übermacht","category":"sedans"},{"model":"eudora","name":"Eudora","brand":"Willard","category":"sedans"},{"model":"asterope2","name":"Asterope GZ","brand":"Karin","category":"sedans"},{"model":"impaler5","name":"Impaler SZ","brand":"Declasse","category":"sedans"},{"model":"baller","name":"Baller","brand":"Gallivanter","category":"suvs"},{"model":"baller2","name":"Baller II","brand":"Gallivanter","category":"suvs"},{"model":"baller3","name":"Baller LE","brand":"Gallivanter","category":"suvs"},{"model":"baller4","name":"Baller LE LWB","brand":"Gallivanter","category":"suvs"},{"model":"bjxl","name":"BeeJay XL","brand":"Karin","category":"suvs"},{"model":"cavalcade","name":"Cavalcade","brand":"Albany","category":"suvs"},{"model":"cavalcade2","name":"Cavalcade II","brand":"Albany","category":"suvs"},{"model":"contender","name":"Contender","brand":"Vapid","category":"suvs"},{"model":"dubsta","name":"Dubsta","brand":"Benefactor","category":"suvs"},{"model":"dubsta2","name":"Dubsta Luxury","brand":"Benefactor","category":"suvs"},{"model":"fq2","name":"FQ2","brand":"Fathom","category":"suvs"},{"model":"granger","name":"Granger","brand":"Declasse","category":"suvs"},{"model":"gresley","name":"Gresley","brand":"Bravado","category":"suvs"},{"model":"habanero","name":"Habanero","brand":"Emperor","category":"suvs"},{"model":"huntley","name":"Huntley S","brand":"Enus","category":"suvs"},{"model":"landstalker","name":"Landstalker","brand":"Dundreary","category":"suvs"},{"model":"landstalker2","name":"Landstalker XL","brand":"Dundreary","category":"suvs"},{"model":"novak","name":"Novak","brand":"Lampadati","category":"suvs"},{"model":"patriot","name":"Patriot","brand":"Mammoth","category":"suvs"},{"model":"patriot2","name":"Patriot Stretch","brand":"Mammoth","category":"suvs"},{"model":"radi","name":"Radius","brand":"Vapid","category":"suvs"},{"model":"rebla","name":"Rebla GTS","brand":"Übermacht","category":"suvs"},{"model":"rocoto","name":"Rocoto","brand":"Obey","category":"suvs"},{"model":"seminole","name":"Seminole","brand":"Canis","category":"suvs"},{"model":"seminole2","name":"Seminole Frontier","brand":"Canis","category":"suvs"},{"model":"serrano","name":"Serrano","brand":"Benefactor","category":"suvs"},{"model":"toros","name":"Toros","brand":"Pegassi","category":"suvs"},{"model":"xls","name":"XLS","brand":"Benefactor","category":"suvs"},{"model":"granger2","name":"Granger 3600LX","brand":"Declasse","category":"suvs"},{"model":"patriot3","name":"Patriot Military","brand":"Mil-Spec","category":"suvs"},{"model":"aleutian","name":"Aleutian","brand":"Vapid","category":"suvs"},{"model":"baller8","name":"Baller ST-D","brand":"Gallivanter","category":"suvs"},{"model":"cavalcade3","name":"Cavalcade XL","brand":"Albany","category":"suvs"},{"model":"dorado","name":"Dorado","brand":"Bravado","category":"suvs"},{"model":"vivanite","name":"Vivanite","brand":"Karin","category":"suvs"},{"model":"castigator","name":"Castigator","brand":"Canis","category":"suvs"},{"model":"cogcabrio","name":"Cognoscenti Cabrio","brand":"Enus","category":"coupes"},{"model":"exemplar","name":"Exemplar","brand":"Dewbauchee","category":"coupes"},{"model":"f620","name":"F620","brand":"Ocelot","category":"coupes"},{"model":"felon","name":"Felon","brand":"Lampadati","category":"coupes"},{"model":"felon2","name":"Felon GT","brand":"Lampadati","category":"coupes"},{"model":"jackal","name":"Jackal","brand":"Ocelot","category":"coupes"},{"model":"oracle2","name":"Oracle XS","brand":"Übermacht","category":"coupes"},{"model":"sentinel","name":"Sentinel","brand":"Übermacht","category":"coupes"},{"model":"sentinel2","name":"Sentinel XS","brand":"Übermacht","category":"coupes"},{"model":"windsor","name":"Windsor","brand":"Enus","category":"coupes"},{"model":"windsor2","name":"Windsor Drop","brand":"Enus","category":"coupes"},{"model":"zion","name":"Zion","brand":"Übermacht","category":"coupes"},{"model":"zion2","name":"Zion Cabrio","brand":"Übermacht","category":"coupes"},{"model":"previon","name":"Previon","brand":"Karin","category":"coupes"},{"model":"champion","name":"Champion","brand":"Dewbauchee","category":"coupes"},{"model":"futo","name":"Futo","brand":"Karin","category":"coupes"},{"model":"sentinel3","name":"Sentinel Classic","brand":"Übermacht","category":"coupes"},{"model":"kanjosj","name":"Kanjo SJ","brand":"Dinka","category":"coupes"},{"model":"postlude","name":"Postlude","brand":"Dinka","category":"coupes"},{"model":"tahoma","name":"Tahoma Coupe","brand":"Declasse","category":"coupes"},{"model":"broadway","name":"Broadway","brand":"Classique","category":"coupes"},{"model":"fr36","name":"FR36","brand":"Fathom","category":"coupes"},{"model":"blade","name":"Blade","brand":"Vapid","category":"muscle"},{"model":"buccaneer","name":"Buccaneer","brand":"Albany","category":"muscle"},{"model":"buccaneer2","name":"Buccaneer Rider","brand":"Albany","category":"muscle"},{"model":"chino","name":"Chino","brand":"Vapid","category":"muscle"},{"model":"chino2","name":"Chino Luxe","brand":"Vapid","category":"muscle"},{"model":"clique","name":"Clique","brand":"Vapid","category":"muscle"},{"model":"coquette3","name":"Coquette BlackFin","brand":"Invetero","category":"muscle"},{"model":"deviant","name":"Deviant","brand":"Schyster","category":"muscle"},{"model":"dominator","name":"Dominator","brand":"Vapid","category":"muscle"},{"model":"dominator2","name":"Pißwasser Dominator","brand":"Vapid","category":"muscle"},{"model":"dominator3","name":"Dominator GTX","brand":"Vapid","category":"muscle"},{"model":"dominator4","name":"Dominator Arena","brand":"Vapid","category":"muscle"},{"model":"dominator7","name":"Dominator ASP","brand":"Vapid","category":"muscle"},{"model":"dominator8","name":"Dominator GTT","brand":"Vapid","category":"muscle"},{"model":"dukes","name":"Dukes","brand":"Imponte","category":"muscle"},{"model":"dukes3","name":"Beater Dukes","brand":"Imponte","category":"muscle"},{"model":"faction","name":"Faction","brand":"Willard","category":"muscle"},{"model":"faction2","name":"Faction Rider","brand":"Willard","category":"muscle"},{"model":"faction3","name":"Faction Custom Donk","brand":"Willard","category":"muscle"},{"model":"ellie","name":"Ellie","brand":"Vapid","category":"muscle"},{"model":"gauntlet","name":"Gauntlet","brand":"Bravado","category":"muscle"},{"model":"gauntlet2","name":"Redwood Gauntlet","brand":"Bravado","category":"muscle"},{"model":"gauntlet3","name":"Classic Gauntlet","brand":"Bravado","category":"muscle"},{"model":"gauntlet4","name":"Gauntlet Hellfire","brand":"Bravado","category":"muscle"},{"model":"gauntlet5","name":"Gauntlet Classic Custom","brand":"Bravado","category":"muscle"},{"model":"hermes","name":"Hermes","brand":"Albany","category":"muscle"},{"model":"hotknife","name":"Hotknife","brand":"Vapid","category":"muscle"},{"model":"hustler","name":"Hustler","brand":"Vapid","category":"muscle"},{"model":"impaler","name":"Impaler","brand":"Vapid","category":"muscle"},{"model":"impaler2","name":"Impaler Arena","brand":"Vapid","category":"muscle"},{"model":"impaler3","name":"Impaler Future Shock","brand":"Vapid","category":"muscle"},{"model":"impaler4","name":"Impaler Nightmare","brand":"Vapid","category":"muscle"},{"model":"imperator","name":"Imperator Arena","brand":"Vapid","category":"muscle"},{"model":"imperator2","name":"imperator Future Shock","brand":"Vapid","category":"muscle"},{"model":"imperator3","name":"Imperator Nightmare","brand":"Vapid","category":"muscle"},{"model":"lurcher","name":"Lurcher","brand":"Bravado","category":"muscle"},{"model":"nightshade","name":"Nightshade","brand":"Imponte","category":"muscle"},{"model":"phoenix","name":"Phoenix","brand":"Imponte","category":"muscle"},{"model":"picador","name":"Picador","brand":"Cheval","category":"muscle"},{"model":"ratloader2","name":"Ratloader","brand":"Ratloader2","category":"muscle"},{"model":"ruiner","name":"Ruiner","brand":"Imponte","category":"muscle"},{"model":"sabregt","name":"Sabre GT Turbo","brand":"Declasse","category":"muscle"},{"model":"sabregt2","name":"Sabre GT Turbo Custom","brand":"Declasse","category":"muscle"},{"model":"slamvan","name":"Slam Van","brand":"Vapid","category":"muscle"},{"model":"slamvan2","name":"Lost Slam Van","brand":"Vapid","category":"muscle"},{"model":"slamvan3","name":"Slam Van Custom","brand":"Vapid","category":"muscle"},{"model":"stalion","name":"Stallion","brand":"Declasse","category":"muscle"},{"model":"stalion2","name":"Stallion Burgershot","brand":"Declasse","category":"muscle"},{"model":"tampa","name":"Tampa","brand":"Declasse","category":"muscle"},{"model":"tulip","name":"Tulip","brand":"Declasse","category":"muscle"},{"model":"vamos","name":"Vamos","brand":"Declasse","category":"muscle"},{"model":"vigero","name":"Vigero","brand":"Declasse","category":"muscle"},{"model":"virgo","name":"Virgo","brand":"Albany","category":"muscle"},{"model":"virgo2","name":"Virgo Custom Classic","brand":"Dundreary","category":"muscle"},{"model":"virgo3","name":"Virgo Classic","brand":"Dundreary","category":"muscle"},{"model":"voodoo","name":"Voodoo","brand":"Declasse","category":"muscle"},{"model":"buffalo4","name":"Buffalo STX","brand":"Bravado","category":"muscle"},{"model":"manana","name":"Manana","brand":"Albany","category":"muscle"},{"model":"manana2","name":"Manana Custom","brand":"Albany","category":"muscle"},{"model":"tampa2","name":"Drift Tampa","brand":"Declasse","category":"muscle"},{"model":"ruiner4","name":"Ruiner ZZ-8","brand":"Imponte","category":"muscle"},{"model":"vigero2","name":"Vigero ZX","brand":"Declasse","category":"muscle"},{"model":"weevil2","name":"Weevil Custom","brand":"BF","category":"muscle"},{"model":"buffalo5","name":"Buffalo EVX","brand":"Bravado","category":"muscle"},{"model":"tulip2","name":"Tulip M-100","brand":"Declasse","category":"muscle"},{"model":"clique2","name":"Clique Wagon","brand":"Vapid","category":"muscle"},{"model":"brigham","name":"Brigham","brand":"Albany","category":"muscle"},{"model":"greenwood","name":"Greenwood","brand":"Bravado","category":"muscle"},{"model":"dominator9","name":"Dominator GT","brand":"Vapid","category":"muscle"},{"model":"impaler6","name":"Impaler LX","brand":"Declasse","category":"muscle"},{"model":"vigero3","name":"Vigero ZX Convertible","brand":"Declasse","category":"muscle"},{"model":"alpha","name":"Alpha","brand":"Albany","category":"sports"},{"model":"banshee","name":"Banshee","brand":"Bravado","category":"sports"},{"model":"bestiagts","name":"Bestia GTS","brand":"Grotti","category":"sports"},{"model":"buffalo","name":"Buffalo","brand":"Bravado","category":"sports"},{"model":"buffalo2","name":"Buffalo S","brand":"Bravado","category":"sports"},{"model":"carbonizzare","name":"Carbonizzare","brand":"Grotti","category":"sports"},{"model":"comet2","name":"Comet","brand":"Pfister","category":"sports"},{"model":"comet3","name":"Comet Retro Custom","brand":"Pfister","category":"sports"},{"model":"comet4","name":"Comet Safari","brand":"Pfister","category":"sports"},{"model":"comet5","name":"Comet SR","brand":"Pfister","category":"sports"},{"model":"coquette","name":"Coquette","brand":"Invetero","category":"sports"},{"model":"coquette4","name":"Coquette D10","brand":"Invetero","category":"sports"},{"model":"drafter","name":"8F Drafter","brand":"Obey","category":"sports"},{"model":"elegy","name":"Elegy Retro Custom","brand":"Annis","category":"sports"},{"model":"elegy2","name":"Elegy RH8","brand":"Annis","category":"sports"},{"model":"feltzer2","name":"Feltzer","brand":"Benefactor","category":"sports"},{"model":"flashgt","name":"Flash GT","brand":"Vapid","category":"sports"},{"model":"furoregt","name":"Furore GT","brand":"Lampadati","category":"sports"},{"model":"gb200","name":"GB 200","brand":"Vapid","category":"sports"},{"model":"komoda","name":"Komoda","brand":"Lampadati","category":"sports"},{"model":"imorgon","name":"Imorgon","brand":"Överflöd","category":"sports"},{"model":"italigto","name":"Itali GTO","brand":"Progen","category":"sports"},{"model":"jugular","name":"Jugular","brand":"Ocelot","category":"sports"},{"model":"jester","name":"Jester","brand":"Dinka","category":"sports"},{"model":"jester2","name":"Jester Racecar","brand":"Dinka","category":"sports"},{"model":"jester3","name":"Jester Classic","brand":"Dinka","category":"sports"},{"model":"khamelion","name":"Khamelion","brand":"Hijak","category":"sports"},{"model":"kuruma","name":"Kuruma","brand":"Karin","category":"sports"},{"model":"locust","name":"Locust","brand":"Ocelot","category":"sports"},{"model":"lynx","name":"Lynx","brand":"Ocelot","category":"sports"},{"model":"massacro","name":"Massacro","brand":"Dewbauchee","category":"sports"},{"model":"massacro2","name":"Massacro Racecar","brand":"Dewbauchee","category":"sports"},{"model":"neo","name":"Neo","brand":"Vysser","category":"sports"},{"model":"neon","name":"Neon","brand":"Pfister","category":"sports"},{"model":"ninef","name":"9F","brand":"Obey","category":"sports"},{"model":"ninef2","name":"9F Cabrio","brand":"Obey","category":"sports"},{"model":"omnis","name":"Omnis","brand":"Wow","category":"sports"},{"model":"paragon","name":"Paragon","brand":"Enus","category":"sports"},{"model":"pariah","name":"Pariah","brand":"Ocelot","category":"sports"},{"model":"penumbra","name":"Penumbra","brand":"Maibatsu","category":"sports"},{"model":"penumbra2","name":"Penumbra FF","brand":"Maibatsu","category":"sports"},{"model":"rapidgt","name":"Rapid GT","brand":"Dewbauchee","category":"sports"},{"model":"rapidgt2","name":"Rapid GT Convertible","brand":"Dewbauchee","category":"sports"},{"model":"raptor","name":"Raptor","brand":"BF","category":"sports"},{"model":"revolter","name":"Revolter","brand":"Übermacht","category":"sports"},{"model":"ruston","name":"Ruston","brand":"Hijak","category":"sports"},{"model":"schafter3","name":"Schafter V12","brand":"Benefactor","category":"sports"},{"model":"schafter4","name":"Schafter LWB","brand":"Benefactor","category":"sports"},{"model":"schlagen","name":"Schlagen GT","brand":"Benefactor","category":"sports"},{"model":"schwarzer","name":"Schwartzer","brand":"Benefactor","category":"sports"},{"model":"seven70","name":"Seven-70","brand":"Dewbauchee","category":"sports"},{"model":"specter","name":"Specter","brand":"Dewbauchee","category":"sports"},{"model":"streiter","name":"Streiter","brand":"Benefactor","category":"sports"},{"model":"sugoi","name":"Sugoi","brand":"Dinka","category":"sports"},{"model":"sultan","name":"Sultan","brand":"Karin","category":"sports"},{"model":"sultan2","name":"Sultan Custom","brand":"Karin","category":"sports"},{"model":"surano","name":"Surano","brand":"Benefactor","category":"sports"},{"model":"tropos","name":"Tropos Rallye","brand":"Lampadati","category":"sports"},{"model":"verlierer2","name":"Verlierer","brand":"Bravado","category":"sports"},{"model":"vstr","name":"V-STR","brand":"Albany","category":"sports"},{"model":"italirsx","name":"Itali RSX","brand":"Progen","category":"sports"},{"model":"zr350","name":"ZR350","brand":"Annis","category":"sports"},{"model":"calico","name":"Calico GTF","brand":"Karin","category":"sports"},{"model":"futo2","name":"Futo GTX","brand":"Karin","category":"sports"},{"model":"euros","name":"Euros","brand":"Annis","category":"sports"},{"model":"jester4","name":"Jester RR","brand":"Dinka","category":"sports"},{"model":"remus","name":"Remus","brand":"Annis","category":"sports"},{"model":"comet6","name":"Comet S2","brand":"Pfister","category":"sports"},{"model":"growler","name":"Growler","brand":"Pfister","category":"sports"},{"model":"vectre","name":"Vectre","brand":"Emperor","category":"sports"},{"model":"cypher","name":"Cypher","brand":"Übermacht","category":"sports"},{"model":"sultan3","name":"Sultan Classic Custom","brand":"Karin","category":"sports"},{"model":"rt3000","name":"RT3000","brand":"Dinka","category":"sports"},{"model":"sultanrs","name":"Sultan RS","brand":"Karin","category":"sports"},{"model":"visione","name":"Visione","brand":"Grotti","category":"sports"},{"model":"cheetah2","name":"Cheetah Classic","brand":"Grotti","category":"sports"},{"model":"stingertt","name":"Itali GTO Stinger TT","brand":"Maibatsu","category":"sports"},{"model":"omnisegt","name":"Omnis e-GT","brand":"Obey","category":"sports"},{"model":"sentinel4","name":"Sentinel Classic Widebody","brand":"Übermacht","category":"sports"},{"model":"sm722","name":"SM722","brand":"Benefactor","category":"sports"},{"model":"tenf","name":"10F","brand":"Obey","category":"sports"},{"model":"tenf2","name":"10F Widebody","brand":"Obey","category":"sports"},{"model":"everon2","name":"Everon Hotring","brand":"Karin","category":"sports"},{"model":"issi8","name":"Issi Rally","brand":"Weeny","category":"sports"},{"model":"corsita","name":"Corsita","brand":"Lampadati","category":"sports"},{"model":"gauntlet6","name":"Hotring Hellfire","brand":"Bravado","category":"sports"},{"model":"coureur","name":"La Coureuse","brand":"Penaud","category":"sports"},{"model":"r300","name":"300R","brand":"Annis","category":"sports"},{"model":"panthere","name":"Panthere","brand":"Toundra","category":"sports"},{"model":"coquette5","name":"Coquette D1","brand":"Invetero","category":"sports"},{"model":"adder","name":"Adder","brand":"Truffade","category":"super"},{"model":"autarch","name":"Autarch","brand":"Överflöd","category":"super"},{"model":"banshee2","name":"Banshee 900R","brand":"Bravado","category":"super"},{"model":"bullet","name":"Bullet","brand":"Vapid","category":"super"},{"model":"cheetah","name":"Cheetah","brand":"Grotti","category":"super"},{"model":"cyclone","name":"Cyclone","brand":"Coil","category":"super"},{"model":"entity2","name":"Entity XXR","brand":"Överflöd","category":"super"},{"model":"entityxf","name":"Entity XF","brand":"Överflöd","category":"super"},{"model":"emerus","name":"Emerus","brand":"Progen","category":"super"},{"model":"fmj","name":"FMJ","brand":"Vapid","category":"super"},{"model":"furia","name":"Furia","brand":"Grotti","category":"super"},{"model":"gp1","name":"GP1","brand":"Progen","category":"super"},{"model":"infernus","name":"Infernus","brand":"Pegassi","category":"super"},{"model":"italigtb","name":"Itali GTB","brand":"Progen","category":"super"},{"model":"italigtb2","name":"Itali GTB Custom","brand":"Progen","category":"super"},{"model":"krieger","name":"Krieger","brand":"Benefactor","category":"super"},{"model":"le7b","name":"RE-7B","brand":"Annis","category":"super"},{"model":"nero","name":"Nero","brand":"Truffade","category":"super"},{"model":"nero2","name":"Nero Custom","brand":"Truffade","category":"super"},{"model":"osiris","name":"Osiris","brand":"Pegassi","category":"super"},{"model":"penetrator","name":"Penetrator","brand":"Ocelot","category":"super"},{"model":"pfister811","name":"811","brand":"Pfister","category":"super"},{"model":"prototipo","name":"X80 Proto","brand":"Grotti","category":"super"},{"model":"reaper","name":"Reaper","brand":"Pegassi","category":"super"},{"model":"s80","name":"S80RR","brand":"Annis","category":"super"},{"model":"sc1","name":"SC1","brand":"Übermacht","category":"super"},{"model":"sheava","name":"ETR1","brand":"Emperor","category":"super"},{"model":"t20","name":"T20","brand":"Progen","category":"super"},{"model":"taipan","name":"Taipan","brand":"Cheval","category":"super"},{"model":"tempesta","name":"Tempesta","brand":"Pegassi","category":"super"},{"model":"tezeract","name":"Tezeract","brand":"Pegassi","category":"super"},{"model":"thrax","name":"Thrax","brand":"Truffade","category":"super"},{"model":"tigon","name":"Tigon","brand":"Lampadati","category":"super"},{"model":"turismor","name":"Turismo R","brand":"Grotti","category":"super"},{"model":"tyrant","name":"Tyrant","brand":"Överflöd","category":"super"},{"model":"tyrus","name":"Tyrus","brand":"Progen","category":"super"},{"model":"vacca","name":"Vacca","brand":"Pegassi","category":"super"},{"model":"vagner","name":"Vagner","brand":"Dewbauchee","category":"super"},{"model":"voltic","name":"Voltic","brand":"Coil","category":"super"},{"model":"xa21","name":"XA-21","brand":"Ocelot","category":"super"},{"model":"zentorno","name":"Zentorno","brand":"Pegassi","category":"super"},{"model":"zorrusso","name":"Zorrusso","brand":"Pegassi","category":"super"},{"model":"ignus","name":"Ignus","brand":"Pegassi","category":"super"},{"model":"zeno","name":"Zeno","brand":"Överflöd","category":"super"},{"model":"deveste","name":"Deveste","brand":"Principe","category":"super"},{"model":"lm87","name":"LM87","brand":"Benefactor","category":"super"},{"model":"torero2","name":"Torero XO","brand":"Pegassi","category":"super"},{"model":"entity3","name":"Entity MT","brand":"Overflod","category":"super"},{"model":"virtue","name":"Virtue","brand":"Ocelot","category":"super"},{"model":"turismo3","name":"Turismo Omaggio","brand":"Grotti","category":"super"},{"model":"akuma","name":"Akuma","brand":"Dinka","category":"motorcycles"},{"model":"avarus","name":"Avarus","brand":"LCC","category":"motorcycles"},{"model":"bagger","name":"Bagger","brand":"WMC","category":"motorcycles"},{"model":"bati","name":"Bati 801","brand":"Pegassi","category":"motorcycles"},{"model":"bati2","name":"Bati 801RR","brand":"Pegassi","category":"motorcycles"},{"model":"bf400","name":"BF400","brand":"Nagasaki","category":"motorcycles"},{"model":"carbonrs","name":"Carbon RS","brand":"Nagasaki","category":"motorcycles"},{"model":"chimera","name":"Chimera","brand":"Nagasaki","category":"motorcycles"},{"model":"cliffhanger","name":"Cliffhanger","brand":"Western","category":"motorcycles"},{"model":"daemon","name":"Daemon","brand":"WMC","category":"motorcycles"},{"model":"daemon2","name":"Daemon Custom","brand":"Western","category":"motorcycles"},{"model":"defiler","name":"Defiler","brand":"Shitzu","category":"motorcycles"},{"model":"deathbike","name":"Deathbike Apocalypse","brand":"Deathbike","category":"motorcycles"},{"model":"deathbike2","name":"Deathbike Future Shock","brand":"Deathbike","category":"motorcycles"},{"model":"deathbike3","name":"Deathbike Nightmare","brand":"Deathbike","category":"motorcycles"},{"model":"diablous","name":"Diablous","brand":"Principe","category":"motorcycles"},{"model":"diablous2","name":"Diablous Custom","brand":"Principe","category":"motorcycles"},{"model":"double","name":"Double-T","brand":"Dinka","category":"motorcycles"},{"model":"enduro","name":"Enduro","brand":"Dinka","category":"motorcycles"},{"model":"esskey","name":"Esskey","brand":"Pegassi","category":"motorcycles"},{"model":"faggio","name":"Faggio Sport","brand":"Pegassi","category":"motorcycles"},{"model":"faggio2","name":"Faggio","brand":"Pegassi","category":"motorcycles"},{"model":"faggio3","name":"Faggio Mod","brand":"Pegassi","category":"motorcycles"},{"model":"fcr","name":"FCR 1000","brand":"Pegassi","category":"motorcycles"},{"model":"fcr2","name":"FCR 1000 Custom","brand":"Pegassi","category":"motorcycles"},{"model":"gargoyle","name":"Gargoyle","brand":"Western","category":"motorcycles"},{"model":"hakuchou","name":"Hakuchou","brand":"Shitzu","category":"motorcycles"},{"model":"hakuchou2","name":"Hakuchou Drag","brand":"Shitzu","category":"motorcycles"},{"model":"hexer","name":"Hexer","brand":"LCC","category":"motorcycles"},{"model":"innovation","name":"Innovation","brand":"LLC","category":"motorcycles"},{"model":"lectro","name":"Lectro","brand":"Principe","category":"motorcycles"},{"model":"manchez","name":"Manchez","brand":"Maibatsu","category":"motorcycles"},{"model":"nemesis","name":"Nemesis","brand":"Principe","category":"motorcycles"},{"model":"nightblade","name":"Nightblade","brand":"WMC","category":"motorcycles"},{"model":"pcj","name":"PCJ-600","brand":"Shitzu","category":"motorcycles"},{"model":"ratbike","name":"Rat Bike","brand":"Western","category":"motorcycles"},{"model":"ruffian","name":"Ruffian","brand":"Pegassi","category":"motorcycles"},{"model":"sanchez","name":"Sanchez Livery","brand":"Maibatsu","category":"motorcycles"},{"model":"sanchez2","name":"Sanchez","brand":"Maibatsu","category":"motorcycles"},{"model":"sanctus","name":"Sanctus","brand":"LCC","category":"motorcycles"},{"model":"shotaro","name":"Shotaro","brand":"Nagasaki","category":"motorcycles"},{"model":"sovereign","name":"Sovereign","brand":"WMC","category":"motorcycles"},{"model":"stryder","name":"Stryder","brand":"Nagasaki","category":"motorcycles"},{"model":"thrust","name":"Thrust","brand":"Dinka","category":"motorcycles"},{"model":"vader","name":"Vader","brand":"Shitzu","category":"motorcycles"},{"model":"vindicator","name":"Vindicator","brand":"Dinka","category":"motorcycles"},{"model":"vortex","name":"Vortex","brand":"Pegassi","category":"motorcycles"},{"model":"wolfsbane","name":"Wolfsbane","brand":"Western","category":"motorcycles"},{"model":"zombiea","name":"Zombie Bobber","brand":"Western","category":"motorcycles"},{"model":"zombieb","name":"Zombie Chopper","brand":"Western","category":"motorcycles"},{"model":"manchez2","name":"Manchez Scout","brand":"Maibatsu","category":"motorcycles"},{"model":"shinobi","name":"Shinobi","brand":"Nagasaki","category":"motorcycles"},{"model":"reever","name":"Reever","brand":"Western","category":"motorcycles"},{"model":"manchez3","name":"Manchez Scout Classic","brand":"Maibatsu","category":"motorcycles"},{"model":"powersurge","name":"Powersurge","brand":"Western","category":"motorcycles"},{"model":"bfinjection","name":"Bf Injection","brand":"Annis","category":"offroad"},{"model":"bifta","name":"Bifta","brand":"Annis","category":"offroad"},{"model":"blazer","name":"Blazer","brand":"Annis","category":"offroad"},{"model":"blazer2","name":"Blazer Lifeguard","brand":"Nagasaki","category":"offroad"},{"model":"blazer3","name":"Blazer Hot Rod","brand":"Nagasaki","category":"offroad"},{"model":"blazer4","name":"Blazer Sport","brand":"Annis","category":"offroad"},{"model":"blazer5","name":"Blazer Aqua","brand":"Nagasaki","category":"offroad"},{"model":"brawler","name":"Brawler","brand":"Annis","category":"offroad"},{"model":"caracara2","name":"Caracara 4x4","brand":"Vapid","category":"offroad"},{"model":"dubsta3","name":"Dubsta 6x6","brand":"Annis","category":"offroad"},{"model":"dune","name":"Dune Buggy","brand":"Annis","category":"offroad"},{"model":"everon","name":"Everon","brand":"Karin","category":"offroad"},{"model":"freecrawler","name":"Freecrawler","brand":"Canis","category":"offroad"},{"model":"hellion","name":"Hellion","brand":"Annis","category":"offroad"},{"model":"kalahari","name":"Kalahari","brand":"Canis","category":"offroad"},{"model":"kamacho","name":"Kamacho","brand":"Canis","category":"offroad"},{"model":"mesa3","name":"Mesa Merryweather","brand":"Canis","category":"offroad"},{"model":"outlaw","name":"Outlaw","brand":"Nagasaki","category":"offroad"},{"model":"rancherxl","name":"Rancher XL","brand":"Declasse","category":"offroad"},{"model":"rebel2","name":"Rebel","brand":"Vapid","category":"offroad"},{"model":"riata","name":"Riata","brand":"Vapid","category":"offroad"},{"model":"sandking","name":"Sandking XL","brand":"Vapid","category":"offroad"},{"model":"sandking2","name":"Sandking SWB","brand":"Vapid","category":"offroad"},{"model":"trophytruck","name":"Trophy Truck","brand":"Vapid","category":"offroad"},{"model":"trophytruck2","name":"Desert Raid","brand":"Vapid","category":"offroad"},{"model":"vagrant","name":"Vagrant","brand":"Maxwell","category":"offroad"},{"model":"verus","name":"Verus","brand":"Dinka","category":"offroad"},{"model":"winky","name":"Winky","brand":"Vapid","category":"offroad"},{"model":"yosemite3","name":"Yosemite Rancher","brand":"Declasse","category":"offroad"},{"model":"mesa","name":"Mesa","brand":"Canis","category":"offroad"},{"model":"ratel","name":"Ratel","brand":"Vapid","category":"offroad"},{"model":"l35","name":"Walton L35","brand":"Declasse","category":"offroad"},{"model":"monstrociti","name":"MonstroCiti","brand":"Maibatsu","category":"offroad"},{"model":"draugur","name":"Draugur","brand":"Declasse","category":"offroad"},{"model":"terminus","name":"Terminus","brand":"Canis","category":"offroad"},{"model":"yosemite4","name":"Yosemite 1500","brand":"Declasse","category":"offroad"},{"model":"slamtruck","name":"Slam Truck","brand":"Vapid","category":"utility"},{"model":"utillitruck","name":"Utility Truck (Cherry Picker)","brand":"Brute","category":"utility"},{"model":"utillitruck2","name":"Utility Truck (Van)","brand":"Brute","category":"utility"},{"model":"utillitruck3","name":"Utility Truck (Contender)","brand":"Vapid","category":"utility"},{"model":"tractor","name":"Tractor","brand":"Stanley","category":"utility"},{"model":"tractor2","name":"Fieldmaster","brand":"Stanley","category":"utility"},{"model":"tractor3","name":"Fieldmaster","brand":"Stanley","category":"utility"},{"model":"scrap","name":"Scrap Truck","brand":"Vapid","category":"utility"},{"model":"sadler","name":"Sadler","brand":"Vapid","category":"utility"},{"model":"mower","name":"Lawn Mower","brand":"Jacksheepe","category":"utility"},{"model":"forklift","name":"Forklift","brand":"HVY","category":"utility"},{"model":"bison","name":"Bison","brand":"Bravado","category":"vans"},{"model":"bobcatxl","name":"Bobcat XL Open","brand":"Vapid","category":"vans"},{"model":"burrito3","name":"Burrito","brand":"Declasse","category":"vans"},{"model":"gburrito2","name":"Burrito Custom","brand":"Declasse","category":"vans"},{"model":"rumpo","name":"Rumpo","brand":"Bravado","category":"vans"},{"model":"journey","name":"Journey","brand":"Zirconium","category":"vans"},{"model":"minivan","name":"Minivan","brand":"Vapid","category":"vans"},{"model":"minivan2","name":"Minivan Custom","brand":"Vapid","category":"vans"},{"model":"paradise","name":"Paradise","brand":"Bravado","category":"vans"},{"model":"rumpo3","name":"Rumpo Custom","brand":"Bravado","category":"vans"},{"model":"speedo","name":"Speedo","brand":"Vapid","category":"vans"},{"model":"speedo4","name":"Speedo Custom","brand":"Vapid","category":"vans"},{"model":"surfer","name":"Surfer","brand":"BF","category":"vans"},{"model":"youga3","name":"Youga Classic 4x4","brand":"Bravado","category":"vans"},{"model":"youga","name":"Youga","brand":"Bravado","category":"vans"},{"model":"youga2","name":"Youga Classic","brand":"Bravado","category":"vans"},{"model":"youga4","name":"Youga Custom","brand":"Bravado","category":"vans"},{"model":"moonbeam","name":"Moonbeam","brand":"Declasse","category":"vans"},{"model":"moonbeam2","name":"Moonbeam Custom","brand":"Declasse","category":"vans"},{"model":"journey2","name":"Journey II","brand":"Zirconium","category":"vans"},{"model":"surfer3","name":"Surfer Custom","brand":"BF","category":"vans"},{"model":"speedo5","name":"Speedo Custom","brand":"Vapid","category":"vans"},{"model":"mule2","name":"Mule","brand":"Maibatsu","category":"vans"},{"model":"mule3","name":"Mule","brand":"Maibatsu","category":"vans"},{"model":"taco","name":"Taco Truck","brand":"Brute","category":"vans"},{"model":"boxville6","name":"Boxville (LSDS)","brand":"Brute","category":"vans"},{"model":"bmx","name":"BMX","brand":"Bike","category":"cycles"},{"model":"cruiser","name":"Cruiser","brand":"Bike","category":"cycles"},{"model":"fixter","name":"Fixter","brand":"Bike","category":"cycles"},{"model":"scorcher","name":"Scorcher","brand":"Bike","category":"cycles"},{"model":"tribike","name":"Whippet Race Bike","brand":"Bike","category":"cycles"},{"model":"tribike2","name":"Endurex Race Bike","brand":"Bike","category":"cycles"},{"model":"tribike3","name":"Tri-Cycles Race Bike","brand":"Bike","category":"cycles"},{"model":"inductor","name":"Inductor","brand":"Coil","category":"cycles"},{"model":"inductor2","name":"Junk Energy Inductor","brand":"Coil","category":"cycles"},{"model":"longfin","name":"Longfin","brand":"Shitzu","category":"boats"},{"model":"toro","name":"Toro","brand":"Lampadati","category":"boats"},{"model":"toro2","name":"Toro Yacht","brand":"Lampadati","category":"boats"},{"model":"speeder","name":"Speeder","brand":"Pegassi","category":"boats"},{"model":"speeder2","name":"Speeder Yacht","brand":"Pegassi","category":"boats"},{"model":"tropic","name":"Tropic","brand":"Shitzu","category":"boats"},{"model":"tropic2","name":"Tropic Yacht","brand":"Shitzu","category":"boats"},{"model":"suntrap","name":"Suntrap","brand":"Shitzu","category":"boats"},{"model":"squalo","name":"Squalo","brand":"Shitzu","category":"boats"},{"model":"seashark","name":"Seashark","brand":"Speedophile","category":"boats"},{"model":"seashark3","name":"Seashark Yacht","brand":"Speedophile","category":"boats"},{"model":"marquis","name":"Marquis","brand":"Dinka","category":"boats"},{"model":"jetmax","name":"Jetmax","brand":"Shitzu","category":"boats"},{"model":"dinghy","name":"Dinghy 2-Seater","brand":"Nagasaki","category":"boats"},{"model":"dinghy2","name":"Dinghy 4-Seater","brand":"Nagasaki","category":"boats"},{"model":"dinghy3","name":"Dinghy (Heist)","brand":"Nagasaki","category":"boats"},{"model":"dinghy4","name":"Dinghy Yacht","brand":"Nagasaki","category":"boats"},{"model":"conada","name":"Conada","brand":"Buckingham","category":"helicopters"},{"model":"seasparrow2","name":"Sparrow","brand":"Unknown","category":"helicopters"},{"model":"seasparrow","name":"Sea Sparrow","brand":"Unknown","category":"helicopters"},{"model":"havok","name":"Havok","brand":"Nagasaki","category":"helicopters"},{"model":"volatus","name":"Volatus","brand":"Buckingham","category":"helicopters"},{"model":"supervolito2","name":"SuperVolito Carbon","brand":"Buckingham","category":"helicopters"},{"model":"supervolito","name":"SuperVolito","brand":"Buckingham","category":"helicopters"},{"model":"swift2","name":"Swift Deluxe","brand":"Buckingham","category":"helicopters"},{"model":"swift","name":"Swift","brand":"Buckingham","category":"helicopters"},{"model":"annihilator","name":"Annihilator","brand":"Western Company","category":"helicopters"},{"model":"frogger","name":"Frogger","brand":"Maibatsu","category":"helicopters"},{"model":"frogger2","name":"Frogger","brand":"Maibatsu","category":"helicopters"},{"model":"buzzard2","name":"Buzzard","brand":"Nagasaki","category":"helicopters"},{"model":"seabreeze","name":"Seabreeze","brand":"Western Company","category":"planes"},{"model":"microlight","name":"Ultralight","brand":"Unknown","category":"planes"},{"model":"nimbus","name":"Nimbus","brand":"Buckingham","category":"planes"},{"model":"luxor2","name":"Luxor Deluxe","brand":"Buckingham","category":"planes"},{"model":"velum2","name":"Velum 5-seater","brand":"JoBuilt","category":"planes"},{"model":"dodo","name":"Dodo","brand":"Mammoth","category":"planes"},{"model":"miljet","name":"Miljet","brand":"Buckingham","category":"planes"},{"model":"vestra","name":"Vestra","brand":"Buckingham","category":"planes"},{"model":"velum","name":"Velum","brand":"JoBuilt","category":"planes"},{"model":"shamal","name":"Shamal","brand":"Buckingham","category":"planes"},{"model":"mammatus","name":"Mammatus","brand":"JoBuilt","category":"planes"},{"model":"stunt","name":"Mallard","brand":"Western Company","category":"planes"},{"model":"luxor","name":"Luxor","brand":"Buckingham","category":"planes"},{"model":"duster","name":"Duster","brand":"Western Company","category":"planes"},{"model":"cuban800","name":"Cuban 800","brand":"Western Company","category":"planes"},{"model":"mule","name":"Mule","brand":"Maibatsu","category":"commercial"},{"model":"nkshinobi","name":"Shinobi","brand":"Nagasaki","category":"motorcycles"}];
+
+const CATEGORY_LABELS = {
+  super: "スーパーカー",
+  sports: "スポーツカー",
+  muscle: "マッスルカー",
+  sedans: "セダン",
+  coupes: "クーペ",
+  suvs: "SUV",
+  offroad: "オフロード",
+  vans: "バン",
+  compacts: "コンパクト",
+  motorcycles: "バイク",
+  cycles: "自転車",
+  commercial: "商用車",
+  utility: "作業用車両",
+  boats: "ボート",
+  helicopters: "ヘリコプター",
+  planes: "飛行機",
+};
+
+const CATEGORY_ORDER = [
+  "super","sports","muscle","sedans","coupes","suvs","offroad",
+  "vans","compacts","motorcycles","cycles","commercial","utility",
+  "boats","helicopters","planes"
+];
+
+function groupByCategory(list){
+  const map = {};
+  for(const v of list){
+    const cat = v.category || "other";
+    if(!map[cat]) map[cat] = [];
+    map[cat].push(v);
+  }
+  return map;
+}
+
+function cardHTML(v){
+  return `
+    <div class="card" data-name="${v.name.toLowerCase()}" data-brand="${(v.brand||'').toLowerCase()}" data-model="${v.model.toLowerCase()}">
+      <div class="thumb">
+        <img src="img/${v.model}.png" alt="${v.name}" loading="lazy"
+             onerror="this.parentElement.innerHTML='<div class=&quot;noimg&quot;>NO IMAGE<br>${v.model}</div>'">
+      </div>
+      <div class="body">
+        <div class="brand">${v.brand || '—'}</div>
+        <div class="name">${v.name}</div>
+      </div>
+    </div>`;
+}
+
+function render(){
+  const grouped = groupByCategory(VEHICLES);
+  const sectionsEl = document.getElementById('sections');
+  const navEl = document.getElementById('catNav');
+  let sectionsHTML = '';
+  let navHTML = '';
+
+  const orderedCats = CATEGORY_ORDER.filter(c => grouped[c]);
+  for(const cat of Object.keys(grouped)){
+    if(!orderedCats.includes(cat)) orderedCats.push(cat);
+  }
+
+  for(const cat of orderedCats){
+    const items = grouped[cat];
+    if(!items || !items.length) continue;
+    const label = CATEGORY_LABELS[cat] || cat;
+    const id = 'cat-' + cat;
+
+    navHTML += `<a href="#${id}">${label}<span class="count">${items.length}</span></a>`;
+
+    sectionsHTML += `
+      <section class="category" id="${id}">
+        <div class="category-head">
+          <h2>${label}</h2>
+          <div class="line"></div>
+          <div class="ccount">${items.length}台</div>
+        </div>
+        <div class="grid">
+          ${items.map(cardHTML).join('')}
+        </div>
+      </section>`;
+  }
+
+  sectionsEl.innerHTML = sectionsHTML;
+  navEl.innerHTML = navHTML;
+
+  document.getElementById('statTotal').textContent = VEHICLES.length;
+  document.getElementById('statCats').textContent = orderedCats.length;
+  document.getElementById('statBrands').textContent = new Set(VEHICLES.map(v=>v.brand).filter(Boolean)).size;
+}
+
+function applySearch(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const cards = document.querySelectorAll('.card');
+  const sections = document.querySelectorAll('section.category');
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const hay = card.dataset.name + ' ' + card.dataset.brand + ' ' + card.dataset.model;
+    const match = q === '' || hay.includes(q);
+    card.style.display = match ? '' : 'none';
+    if(match) visibleCount++;
+  });
+
+  sections.forEach(sec => {
+    const visibleCards = sec.querySelectorAll('.card:not([style*="display: none"])');
+    sec.style.display = visibleCards.length ? '' : 'none';
+  });
+
+  document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
+
+  const countEl = document.getElementById('resultCount');
+  countEl.textContent = q === '' ? '' : `${visibleCount}件ヒットしました`;
+}
+
+render();
+document.getElementById('search').addEventListener('input', applySearch);
+</script>
+
+</body>
+</html>
